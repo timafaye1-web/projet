@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Nouveau dossier patient</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="card">
+  <h1>Nouveau dossier patient</h1>
+
+  <form method="POST" action="/dossiers/add">
+
+    <label>Nom du patient</label>
+    <input type="text" name="patient" required>
+
+    <label>Âge</label>
+    <input type="number" name="age" min="0" required>
+
+    <label>Sexe</label>
+    <select name="sexe" required>
+      <option value="">-- Sélectionner --</option>
+      <option value="Homme">Homme</option>
+      <option value="Femme">Femme</option>
+    </select>
+
+    <label>Description / Diagnostic</label>
+    <textarea name="description"></textarea>
+
+    <button type="submit">Enregistrer le dossier</button>
+
+  </form>
+
+  <p><a href="/dossiers">⬅ Retour aux dossiers</a></p>
+</div>
+
+</body>
+</html>

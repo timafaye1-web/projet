@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nouveau dossier</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<div class="card">
+  <h1>Nouveau dossier</h1>
+
+  <form method="POST" action="/dossiers/add">
+    <label>Nom du patient</label>
+    <input type="text" name="patient" required />
+
+    <label>Description</label>
+    <textarea name="description"></textarea>
+
+    <button type="submit">Enregistrer</button>
+  </form>
+</div>
+
+</body>
+</html>

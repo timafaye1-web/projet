@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Se connecter</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<div class="card">
+  <h1>Se connecter</h1>
+  <p>
+    Nouveau sur ce site ?
+    <a href="#">S'inscrire</a>
+  </p>
+
+  <form method="POST" action="/login">
+    <label>E-mail *</label>
+    <input type="email" name="email" placeholder="E-mail" required />
+
+    <label>Mot de passe *</label>
+    <input type="password" name="password" placeholder="Mot de passe" required />
+
+    <p style="margin-top:10px; font-size:13px;">
+      <a href="#">Mot de passe oublié ?</a>
+    </p>
+
+    <button type="submit">Se connecter</button>
+  </form>
+</div>
+
+</body>
+</html>

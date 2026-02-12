@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Dossiers patients</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="card container">
+  <h1>Dossiers patients</h1>
+
+  <a href="/dossiers/add">➕ Ajouter un dossier</a>
+
+  <% if (dossiers.length === 0) { %>
+    <p>Aucun dossier enregistré.</p>
+  <% } else { %>
+    <% dossiers.forEach(d => { %>
+      <div class="dossier">
+        <p><strong>Patient :</strong> <%= d.patient %></p>
+        <p><strong>Âge :</strong> <%= d.age %> ans</p>
+        <p><strong>Sexe :</strong> <%= d.sexe %></p>
+        <p><strong>Diagnostic :</strong> <%= d.description %></p>
+
+        <div class="actions">
+          <a href="/dossiers/edit/<%= d._id %>" class="btn-edit">✏️ Modifier</a>
+
+          <form method="POST" action="/dossiers/delete/<%= d._id %>" style="display:inline;">
+            <button type="submit" class="btn-delete">🗑 Supprimer</button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+  <% } %>
+
+  <p><a href="/logout">🚪 Déconnexion</a></p>
+</div>
+
+</body>
+</html>

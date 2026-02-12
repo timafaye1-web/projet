@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Modifier dossier</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="card">
+  <h1>Modifier le dossier patient</h1>
+
+  <form method="POST" action="/dossiers/edit/<%= dossier._id %>">
+
+    <label>Nom du patient</label>
+    <input type="text" name="patient" value="<%= dossier.patient %>" required>
+
+    <label>Âge</label>
+    <input type="number" name="age" value="<%= dossier.age %>" required>
+
+    <label>Sexe</label>
+    <select name="sexe" required>
+      <option value="Homme" <%= dossier.sexe === 'Homme' ? 'selected' : '' %>>Homme</option>
+      <option value="Femme" <%= dossier.sexe === 'Femme' ? 'selected' : '' %>>Femme</option>
+    </select>
+
+    <label>Diagnostic</label>
+    <textarea name="description"><%= dossier.description %></textarea>
+
+    <button type="submit">Enregistrer</button>
+  </form>
+
+  <p><a href="/dossiers">⬅ Retour</a></p>
+</div>
+
+</body>
+</html>
